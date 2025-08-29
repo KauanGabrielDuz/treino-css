@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Painel de Exemplos CSS – Caixas Quadradas</title>
+  <style>
+    :root {
+      --demo-size: 200px;
+      --gap: 20px;
+      --card-radius: 10px;
+      --accent: #04AA6D;
+      --muted: #4b5563;
+      --sidebar-width: 220px; /* adicionado para a sidebar */
+    }
+
+    /* Responsividade: caixa menor em telas pequenas */
+    @media (max-width: 900px) {
+      :root { --demo-size: 160px; }
+    }
+    @media (max-width: 520px) {
+      :root { --demo-size: 140px; }
+    }
+
+    /* ===== corpo ===== */
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6f7f9;
+      margin: 0;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      /* sem padding aqui pois o container controla espaçamento */
+    }
+
+    /* ===== Sidebar (do segundo código) ===== */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: #f3f4f6;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 16px 0;
+      border-right: 1px solid #e5e7eb;
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 40;
+    }
+
+    .sidebar h2 {
+      font-size: 16px;
+      font-weight: bold;
+      padding: 0 16px 12px;
+      margin: 0;
+      color: #111827;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 8px 16px;
+      text-decoration: none;
+      color: #374151;
+      font-size: 14px;
+    }
+
+    .sidebar a:hover {
+      background: #e5e7eb;
+    }
+
+    .sidebar a.active {
+      background: #04AA6D;
+      color: white;
+    }
+
+    /* ===== Container principal (adaptado) ===== */
+    .container {
+      max-width: 1280px;
+      margin-left: var(--sidebar-width); /* desloca todo o painel para a direita da sidebar */
+      padding: 32px;
+      box-sizing: border-box;
+    }
+
+    /* ====== TÍTULO PRINCIPAL ====== */
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    h1.page-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1;
+      background: linear-gradient(90deg, var(--accent), #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      text-shadow: 0 2px 10px rgba(37,99,235,0.06);
+    }
+    h2.page-subtitle {
+      font-size: 1rem;
+      margin: 8px 0 24px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Grid de cartões */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: var(--gap);
+      align-items: start;
+    }
+
+    /* Cartão */
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: var(--card-radius);
+      box-shadow: 0 6px 18px rgba(15,23,42,0.03);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+    }
+    .title {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 12px;
+      font-weight: 700;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* Demo: mantém sempre quadrado com aspect-ratio */
+    .demo {
+      width: min(var(--demo-size), 100%);
+      aspect-ratio: 1 / 1;
+      margin: 14px auto 8px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      box-sizing: border-box;
+      background: #fafafa;
+      padding: 8px;
+    }
+
+    .desc {
+      padding: 8px 12px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: auto;
+      min-height: 48px;
+    }
+
+    /* Utilitários internos de demonstração */
+    .demo .inner {
+      background: #e5e7eb;
+      border: 1px solid #9ca3af;
+      color: #111827;
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+    .demo .label {
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      font-size: 10px;
+      color: #6b7280;
+    }
+
+    /* 1. HOME */
+    .home .demo { background: linear-gradient(135deg,#d1fae5,#fef3c7); }
+    /* 2. Introduction */
+    .intro .demo { background: #eef2ff; }
+    /* 3. Syntax */
+    .syntax .demo { color: #1e3a8a; font-family: Consolas, monospace; }
+    /* 4. Selectors */
+    .selectors .demo span { color: #dc2626; font-weight: 700; }
+    /* 5. How To */
+    .howto .demo { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; padding: 8px; }
+    .howto .demo .inner { text-align: center; }
+    /* 6. Comments */
+    .comments .demo::after {
+      content: "/* Comentário */";
+      color: #6b7280; font-style: italic; position: absolute; bottom: 8px; right: 8px; font-size: 12px;
+    }
+    /* 7. Errors */
+    .errors .demo { background: #ffe4e6; color: #b91c1c; font-weight: 700; }
+    /* 8. Colors */
+    .colors .demo { gap: 10px; display: flex; align-items: center; justify-content: center; }
+    .colors .sw { width: 48px; height: 48px; border-radius: 6px; border: 1px solid #e5e7eb; }
+    .colors .red { background:#ef4444; }
+    .colors .green { background:#22c55e; }
+    .colors .blue { background:#3b82f6; }
+    /* 9. Backgrounds */
+    .backgrounds .demo { background: linear-gradient(90deg, #93c5fd, #86efac); }
+    /* 10. Borders */
+    .borders .demo { border: 5px dashed #f59e0b; background:#fff; }
+    /* 11. Margins */
+    .margins .demo { background: repeating-linear-gradient(45deg,#f8fafc 0 10px,#e2e8f0 10px 20px); }
+    .margins .demo .inner { width: calc(100% - 40px); height: calc(100% - 40px); margin: 20px; display:flex; align-items:center; justify-content:center; background:#fff; border-radius:6px; }
+    /* 12. Padding */
+    .padding .demo .inner { width: 140px; height: 140px; background: #e5e7eb; padding: 18px; box-sizing: border-box; border-radius:6px; }
+    .padding .demo .inner .content { background:#fff; height:100%; display:flex; align-items:center; justify-content:center; border:1px solid #9ca3af; border-radius:4px; }
+    /* 13. Height/Width */
+    .heightwidth .demo { background:#fff; }
+    .heightwidth .box { width: 120px; height: 70px; background:#f472b6; border:1px solid #9d174d; border-radius:6px; }
+    /* 14. Box Model */
+    .boxmodel .demo { background:#fff; }
+    .boxmodel .margin { width: 150px; height: 150px; background:#fef3c7; display:flex; align-items:center; justify-content:center; border-radius:8px; }
+    .boxmodel .border { width: 120px; height: 120px; border:4px solid #000; display:flex; align-items:center; justify-content:center; background:#fde68a; }
+    .boxmodel .padding { width: 100px; height: 100px; padding: 12px; box-sizing:border-box; background:#fff; border:1px dashed #9ca3af; display:flex; align-items:center; justify-content:center; }
+    /* 15. Outline */
+    .outline .demo .inner { background:#fff; border:2px solid #111827; outline:4px solid #ef4444; }
+    /* 16. Text */
+    .text .demo { text-transform: uppercase; letter-spacing: 3px; text-align:center; }
+    /* 17. Fonts */
+    .fonts .demo { font-family:"Courier New", monospace; font-size: 18px; }
+    /* 18. Icons */
+    .icons .demo { font-size: 40px; color: #7c3aed; }
+    /* 19. Links */
+    .links .demo a { color:#2563eb; text-decoration:none; padding:6px 10px; border-radius:4px; display:inline-block; }
+    .links .demo a:hover { background:#e0f2fe; color:#1d4ed8; }
+    /* 20. Lists */
+    .lists .demo { align-items:flex-start; justify-content:flex-start; padding: 10px; }
+    .lists .demo ul { list-style-type: square; margin:0; padding-left:18px; text-align:left; }
+    /* 21. Tables */
+    .tables .demo { padding: 10px; }
+    .tables table { border-collapse: collapse; width: 100%; font-size:12px; }
+    .tables th, .tables td { border:1px solid #111827; padding:4px; text-align:center; }
+    /* 22. Display */
+    .display .demo { align-items:flex-start; justify-content:flex-start; padding:10px; }
+    .display .demo span { display:block; background:#fde68a; margin:4px 0; padding:2px 4px; border-radius:4px; }
+    /* 23. Max-width */
+    .maxwidth .demo { align-items:flex-start; justify-content:flex-start; padding:10px; }
+    .maxwidth .box { max-width: 120px; border:1px solid #9ca3af; padding:6px; background:#fee2e2; border-radius:6px; }
+    /* 24. Position */
+    .position .demo { background:#eef2ff; }
+    .position .abs { position:absolute; top:12px; left:12px; background:#f97316; color:#fff; padding:6px 8px; border-radius:4px; }
+    /* 25. Z-index */
+    .zindex .demo { background:#fff; }
+    .zindex .sq { position:absolute; width:80px; height:80px; border-radius:6px; }
+    .zindex .a { background:#ef4444; top:24px; left:24px; z-index:1; }
+    .zindex .b { background:#3b82f6; top:44px; left:44px; z-index:2; }
+    /* 26. Overflow */
+    .overflow .demo { width: var(--demo-size); height: var(--demo-size); overflow:auto; background:#fff; }
+    .overflow .content { width: 300px; padding:8px; }
+    /* 27. Float */
+    .float .demo { background:#fff; overflow:auto; padding:10px; }
+    .float .demo img { float:right; width:80px; margin-left:8px; border-radius:6px; display:block; }
+    /* 28. Inline-block */
+    .inlineblock .demo { gap:6px; display:flex; }
+    .inlineblock .demo .ib { display:inline-block; background:#bbf7d0; padding:8px; border:1px solid #16a34a; border-radius:6px; }
+    /* 29. Align */
+    .align .demo { width:100%; text-align:right; padding:10px; }
+    /* 30. Combinators */
+    .combinators .demo { align-items:flex-start; justify-content:flex-start; padding:10px; font-size:12px; }
+    .combinators .outer { border:1px solid #94a3b8; padding:6px; border-radius:6px; }
+    .combinators .outer span { color:#16a34a; }         /* descendant: div span */
+    .combinators .outer > span { color:#2563eb; }       /* child: div > span */
+    .combinators .a + .b { color:#dc2626; }             /* adjacent sibling */
+    /* 31. Pseudo-classes */
+    .pseudoclasses .demo a { background:#eff6ff; color:#1d4ed8; padding:6px 10px; border-radius:4px; text-decoration:none; }
+    .pseudoclasses .demo a:hover { background:#dbeafe; }
+    /* 32. Pseudo-elements */
+    .pseudoelements .demo p::first-letter { font-size: 200%; color:#16a34a; }
+    .pseudoelements .demo p::after { content:" ← ::after"; color:#6b7280; font-size:12px; }
+    /* 33. Opacity */
+    .opacity .demo { background:#2563eb; color:#fff; opacity:0.55; }
+    /* 34. Navigation Bar */
+    .navbar .demo { background:#111827; justify-content:flex-start; padding:8px; display:flex; gap:6px; }
+    .navbar .demo a { color:#fff; padding:6px 10px; text-decoration:none; border-radius:4px; display:inline-block; }
+    .navbar .demo a:hover { background:#374151; }
+    /* 35. Dropdowns */
+    .dropdowns .demo { justify-content:flex-start; padding:10px; }
+    .dropdown { position: relative; display:inline-block; }
+    .dropdown .btn { padding:6px 10px; background:var(--accent); color:#fff; border-radius:4px; cursor:default; user-select:none; }
+    .dropdown .content {
+      display:none; position:absolute; top:36px; left:0;
+      background:#f8fafc; box-shadow:0 8px 16px rgba(0,0,0,.15);
+      min-width:140px; border-radius:6px; overflow:hidden;
+      z-index: 30;
+    }
+    .dropdown .content a { display:block; padding:8px 10px; color:#111827; text-decoration:none; }
+    .dropdown .content a:hover { background:#e2e8f0; }
+    .dropdown:hover .content, .dropdown:focus-within .content { display:block; }
+
+    /* footer */
+    footer.site-footer {
+      margin-top: 28px;
+      padding: 18px;
+      text-align: center;
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    /* Responsividade da sidebar para telas muito pequenas */
+    @media (max-width: 720px) {
+      .sidebar { display: none; }
+      .container { margin-left: 0; padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Sidebar (do segundo código) ===== -->
+  <div class="sidebar">
+    <h2>CSS Tutorial</h2>
+    <a href="#" class="active">CSS Home</a>
+    <a href="#">CSS Introduction</a>
+    <a href="#">CSS Syntax</a>
+    <a href="#">CSS Selectors</a>
+    <a href="#">CSS How To</a>
+    <a href="#">CSS Comments</a>
+    <a href="#">CSS Errors</a>
+    <a href="#">CSS Colors</a>
+    <a href="#">CSS Backgrounds</a>
+    <a href="#">CSS Borders</a>
+    <a href="#">CSS Margins</a>
+    <a href="#">CSS Padding</a>
+    <a href="#">CSS Height/Width</a>
+    <a href="#">CSS Box Model</a>
+    <a href="#">CSS Outline</a>
+    <a href="#">CSS Text</a>
+    <a href="#">CSS Fonts</a>
+    <a href="#">CSS Icons</a>
+    <a href="#">CSS Links</a>
+    <a href="#">CSS Lists</a>
+    <a href="#">CSS Tables</a>
+    <a href="#">CSS Display</a>
+    <a href="#">CSS Max-width</a>
+    <a href="#">CSS Position</a>
+    <a href="#">CSS Z-index</a>
+    <a href="#">CSS Overflow</a>
+    <a href="#">CSS Float</a>
+    <a href="#">CSS Inline-block</a>
+    <a href="#">CSS Align</a>
+    <a href="#">CSS Combinators</a>
+    <a href="#">CSS Pseudo-classes</a>
+    <a href="#">CSS Pseudo-elements</a>
+    <a href="#">CSS Opacity</a>
+    <a href="#">CSS Navigation Bar</a>
+    <a href="#">CSS Dropdowns</a>
+  </div>
+
+  <!-- ===== Container do seu painel (do primeiro código) ===== -->
+  <div class="container">
+    <header>
+      <h1 class="page-title">Painel de Exemplos CSS</h1>
+      <h2 class="page-subtitle">Demonstrações práticas de cada recurso do CSS em caixas quadradas</h2>
+    </header>
+
+    <main>
+      <div class="grid">
+
+        <div class="card home">
+          <div class="title">CSS HOME</div>
+          <div class="demo"><div class="inner">Bem-vindo</div></div>
+          <div class="desc">Seção de boas-vindas.</div>
+        </div>
+
+        <div class="card intro">
+          <div class="title">CSS Introduction</div>
+          <div class="demo"><div class="inner">Introdução</div></div>
+          <div class="desc">O que é CSS e por que usar.</div>
+        </div>
+
+        <div class="card syntax">
+          <div class="title">CSS Syntax</div>
+          <div class="demo">selector { property: value; }</div>
+          <div class="desc">Estrutura básica de regras CSS.</div>
+        </div>
+
+        <div class="card selectors">
+          <div class="title">CSS Selectors</div>
+          <div class="demo">Texto <span>destacado</span></div>
+          <div class="desc">Seleciona elementos para estilizar.</div>
+        </div>
+
+        <div class="card howto">
+          <div class="title">CSS How To</div>
+          <div class="demo">
+            <div class="inner">Inline</div>
+            <div class="inner">Interno</div>
+            <div class="inner">Externo</div>
+          </div>
+          <div class="desc">Formas de aplicar CSS (inline, interno, externo).</div>
+        </div>
+
+        <div class="card comments">
+          <div class="title">CSS Comments</div>
+          <div class="demo"><div class="inner">Conteúdo</div></div>
+          <div class="desc">Comentários não aparecem na renderização.</div>
+        </div>
+
+        <div class="card errors">
+          <div class="title">CSS Errors</div>
+          <div class="demo">Erro Errado...😢</div>
+          <div class="desc">Exemplo visual de erro/alerta.</div>
+        </div>
+
+        <div class="card colors">
+          <div class="title">CSS Colors</div>
+          <div class="demo">
+            <div class="sw red" aria-hidden="true"></div>
+            <div class="sw green" aria-hidden="true"></div>
+            <div class="sw blue" aria-hidden="true"></div>
+          </div>
+          <div class="desc">Cores para texto e fundos.</div>
+        </div>
+
+        <div class="card backgrounds">
+          <div class="title">CSS Backgrounds</div>
+          <div class="demo"></div>
+          <div class="desc">Imagem, cor sólida e gradientes.</div>
+        </div>
+
+        <div class="card borders">
+          <div class="title">CSS Borders</div>
+          <div class="demo"></div>
+          <div class="desc">Tipos de borda (sólida, tracejada, etc.).</div>
+        </div>
+
+        <div class="card margins">
+          <div class="title">CSS Margins</div>
+          <div class="demo">
+            <div class="inner">margin: 20px</div>
+          </div>
+          <div class="desc">Espaço externo do elemento.</div>
+        </div>
+
+        <div class="card padding">
+          <div class="title">CSS Padding</div>
+          <div class="demo">
+            <div class="inner"><div class="content">padding</div></div>
+          </div>
+          <div class="desc">Espaço interno do elemento.</div>
+        </div>
+
+        <div class="card heightwidth">
+          <div class="title">CSS Height/Width</div>
+          <div class="demo"><div class="box" aria-hidden="true"></div></div>
+          <div class="desc">Define dimensões do elemento.</div>
+        </div>
+
+        <div class="card boxmodel">
+          <div class="title">CSS Box Model</div>
+          <div class="demo">
+            <div class="margin">
+              <div class="border">
+                <div class="padding">conteúdo</div>
+              </div>
+            </div>
+          </div>
+          <div class="desc">Margem + borda + padding + conteúdo.</div>
+        </div>
+
+        <div class="card outline">
+          <div class="title">CSS Outline</div>
+          <div class="demo"><div class="inner">outline</div></div>
+          <div class="desc">Traço externo à borda.</div>
+        </div>
+
+        <div class="card text">
+          <div class="title">CSS Text</div>
+          <div class="demo">Texto estilizado</div>
+          <div class="desc">Transformação, espaçamento e alinhamento.</div>
+        </div>
+
+        <div class="card fonts">
+          <div class="title">CSS Fonts</div>
+          <div class="demo">Courier New</div>
+          <div class="desc">Família e tamanho da fonte.</div>
+        </div>
+
+        <div class="card icons">
+          <div class="title">CSS Icons</div>
+          <div class="demo" aria-hidden="true">★</div>
+          <div class="desc">Exibição de ícones com estilo.</div>
+        </div>
+
+        <div class="card links">
+          <div class="title">CSS Links</div>
+          <div class="demo"><a href="#">Passe o mouse</a></div>
+          <div class="desc">Estados de link (hover, etc.).</div>
+        </div>
+
+        <div class="card lists">
+          <div class="title">CSS Lists</div>
+          <div class="demo">
+            <ul>
+              <li>Item 1</li>
+              <li>Item 2</li>
+            </ul>
+          </div>
+          <div class="desc">Marcadores e recuos.</div>
+        </div>
+
+        <div class="card tables">
+          <div class="title">CSS Tables</div>
+          <div class="demo">
+            <table>
+              <tr><th>A</th><th>B</th></tr>
+              <tr><td>1</td><td>2</td></tr>
+            </table>
+          </div>
+          <div class="desc">Tabelas com bordas e alinhamento.</div>
+        </div>
+
+        <div class="card display">
+          <div class="title">CSS Display</div>
+          <div class="demo">
+            <span>Bloco 1</span>
+            <span>Bloco 2</span>
+          </div>
+          <div class="desc">Mudança de inline para block.</div>
+        </div>
+
+        <div class="card maxwidth">
+          <div class="title">CSS Max-width</div>
+          <div class="demo">
+            <div class="box">Texto longo será limitado pela largura máxima.</div>
+          </div>
+          <div class="desc">Impede que o conteúdo ultrapasse o limite.</div>
+        </div>
+
+        <div class="card position">
+          <div class="title">CSS Position</div>
+          <div class="demo">
+            <div class="abs">absolute</div>
+          </div>
+          <div class="desc">Posicionamento relativo/absoluto.</div>
+        </div>
+
+        <div class="card zindex">
+          <div class="title">CSS Z-index</div>
+          <div class="demo">
+            <div class="sq a" aria-hidden="true"></div>
+            <div class="sq b" aria-hidden="true"></div>
+          </div>
+          <div class="desc">Ordem de empilhamento.</div>
+        </div>
+
+        <div class="card overflow">
+          <div class="title">CSS Overflow</div>
+          <div class="demo">
+            <div class="content">
+              Conteúdo com overflow. Conteúdo com overflow. Conteúdo com overflow.
+              Conteúdo com overflow. Conteúdo com overflow. Conteúdo com overflow.
+            </div>
+          </div>
+          <div class="desc">Scroll quando o conteúdo excede.</div>
+        </div>
+
+        <div class="card float">
+          <div class="title">CSS Float</div>
+          <div class="demo">
+            <img src="https://th.bing.com/th/id/R.c273c40d1bd146ac615b25841f4bd1aa?rik=5A6yH0ZDlIyP%2fA&riu=http%3a%2f%2fpm1.aminoapps.com%2f7603%2fad7691b3977d4aca3b01dd0a8bb615fe6750b1dcr1-644-780v2_uhq.jpg&ehk=qblzF0hykVGIbi9RF5R8C85O55zGmqjXHLlnZOTvLj8%3d&risl=&pid=ImgRaw&r=0" alt="sapo" />
+            <div class="inner">Texto contorna a imagem flutuante "Sapo".</div>
+          </div>
+          <div class="desc">Elemento flutuando à direita/esquerda.</div>
+        </div>
+
+        <div class="card inlineblock">
+          <div class="title">CSS Inline-block</div>
+          <div class="demo">
+            <div class="ib">A</div>
+            <div class="ib">B</div>
+            <div class="ib">C</div>
+          </div>
+          <div class="desc">Blocos alinhados em linha.</div>
+        </div>
+
+        <div class="card align">
+          <div class="title">CSS Align</div>
+          <div class="demo"><div style="width:100%;">Alinhado à direita</div></div>
+          <div class="desc">text-align e alinhamentos.</div>
+        </div>
+
+        <div class="card combinators">
+          <div class="title">CSS Combinators</div>
+          <div class="demo">
+            <div class="outer">
+              <div class="a"><span>descendant (verde)</span></div>
+              <span>child (azul)</span>
+              <div class="b">adjacent sibling (vermelho)</div>
+            </div>
+          </div>
+          <div class="desc">Descendant, child e siblings.</div>
+        </div>
+
+        <div class="card pseudoclasses">
+          <div class="title">CSS Pseudo-classes</div>
+          <div class="demo"><a href="#">Passe o mouse</a></div>
+          <div class="desc">Estados como :hover, :focus.</div>
+        </div>
+
+        <div class="card pseudoelements">
+          <div class="title">CSS Pseudo-elements</div>
+          <div class="demo"><p>Exemplo</p></div>
+          <div class="desc">Partes virtuais como ::first-letter.</div>
+        </div>
+
+        <div class="card opacity">
+          <div class="title">CSS Opacity</div>
+          <div class="demo"><div class="inner" style="background:transparent;border:0;color:#fff;">Opacidade</div></div>
+          <div class="desc">Transparência do elemento.</div>
+        </div>
+
+        <div class="card navbar">
+          <div class="title">CSS Navigation Bar</div>
+          <div class="demo">
+            <a href="#">Home</a>
+            <a href="#">Sobre</a>
+            <a href="#">Contato</a>
+          </div>
+          <div class="desc">Barra de navegação básica.</div>
+        </div>
+
+        <div class="card dropdowns">
+          <div class="title">CSS Dropdowns</div>
+          <div class="demo">
+            <div class="dropdown" tabindex="0" aria-haspopup="true" aria-expanded="false">
+              <div class="btn">Menu</div>
+              <div class="content" role="menu" aria-hidden="true">
+                <a href="#" role="menuitem">Opção 1</a>
+                <a href="#" role="menuitem">Opção 2</a>
+                <a href="#" role="menuitem">Opção 3</a>
+              </div>
+            </div>
+          </div>
+          <div class="desc">Conteúdo revela ao passar o mouse.</div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      Painel de Exemplos CSS — caixinhas quadradas · Exemplo criado para demonstração e estudo.
+    </footer>
+  </div>
+</body>
+</html>
